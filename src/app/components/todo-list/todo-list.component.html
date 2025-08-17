@@ -1,0 +1,27 @@
+<div class="todo-container">
+  <h1>Mijn TODO lijst</h1>
+
+  <form (ngSubmit)="addTodo()" #todoForm="ngForm">
+    <input
+      type="text"
+      [(ngModel)]="newTodoTitle"
+      name="title"
+      required
+      placeholder="Nieuwe taak"
+      #input
+    />
+    <button #button type="submit" [disabled]="!todoForm.form.valid">Toevoegen</button>
+  </form>
+
+  <ul>
+    <li *ngFor="let todo of todos">
+      <input
+        type="checkbox"
+        [checked]="todo.completed"
+        (change)="toggleCompleted(todo.id)"
+      />
+      <span [class.completed]="todo.completed">{{ todo.title }}</span>
+      <button #button (click)="deleteTodo(todo.id)">❌</button>
+    </li>
+  </ul>
+</div>
